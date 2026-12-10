@@ -18,6 +18,7 @@
   <url type="homepage">https://github.com/MeditativeMoth/clipsake</url>
   <content_rating type="oars-1.1"/>
   <releases>
-    <release version="0.0.1" date="2026-11-08"/>
+    <release version="0.0.2" date="2026-12-10"/>
+    <release version="0.0.1" date="2026-11-19"/>
   </releases>
 </component>

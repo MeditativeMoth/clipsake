@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clipsake"
-version = "0.0.1"
+version = "0.0.2"
 description = "Pick a YouTube live stream clip on a timeline with still previews"
 requires-python = ">=3.12"
 license = "GPL-3.0-or-later"
