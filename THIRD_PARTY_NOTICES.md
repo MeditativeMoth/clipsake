@@ -13,16 +13,16 @@ their projects publish them.
 
 - **ypb** 2026.11.12, by xymaxim: GPL-3.0 (`LICENSE`).
   Source: <https://github.com/xymaxim/ypb/tree/v2026.11.12>
-- On Windows and Linux, **FFmpeg** (`ffmpeg` and `ffprobe`) 9.0.2, from BtbN's
-  static builds (`autobuild-2026-09-30-13-08`, FFmpeg commit `2a571b6068`):
+- On Windows and Linux, **FFmpeg** (`ffmpeg` and `ffprobe`) 9.1, from BtbN's
+  static builds (`autobuild-2026-11-30-12-45`, FFmpeg commit `b19b76de55`):
   GPL-3.0 (`LICENSE`), since they include x264, x265 and other GPL libraries.
-  Source: FFmpeg at <https://github.com/FFmpeg/FFmpeg/tree/2a571b6068>, and
+  Source: FFmpeg at <https://github.com/FFmpeg/FFmpeg/tree/b19b76de55>, and
   the build scripts that fetch and build each library at the exact versions
-  used: <https://github.com/BtbN/FFmpeg-Builds/tree/autobuild-2026-09-30-13-08>
-- On macOS, **FFmpeg** (`ffmpeg` and `ffprobe`) 9.0.2 from Martin Riedl's
-  signed static builds (`1789931890_9.0.2`): GPL-3.0 (`LICENSE`), since they
-  include x264, x265 and other GPL libraries. Source: FFmpeg 9.0.2 at
-  <https://github.com/FFmpeg/FFmpeg/tree/n9.0.2>, and the build script that
+  used: <https://github.com/FFmpeg-Builds/FFmpeg-Builds/tree/autobuild-2026-11-30-12-45>
+- On macOS, **FFmpeg** (`ffmpeg` and `ffprobe`) 9.1 from Martin Riedl's
+  signed static builds (`1795207104_9.1`): GPL-3.0 (`LICENSE`), since they
+  include x264, x265 and other GPL libraries. Source: FFmpeg 9.1 at
+  <https://github.com/FFmpeg/FFmpeg/tree/n9.1>, and the build script that
   fetches and builds each library: <https://git.martin-riedl.de/ffmpeg/build-script>
 - **Deno**, by the Deno authors: MIT. Source: <https://github.com/denoland/deno>
   (the version in `uv.lock`, from the `deno` package).

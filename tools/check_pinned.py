@@ -155,7 +155,7 @@ def check(pinned, today: date, sources: dict[str, object]) -> list[Finding]:
 
 def gather() -> dict[str, object]:
     """Fetch the upstream information `check` compares against."""
-    releases = json.loads(fetch(f"{GITHUB_API}/repos/BtbN/FFmpeg-Builds/releases?per_page=20", github=True))
+    releases = json.loads(fetch(f"{GITHUB_API}/repos/FFmpeg-Builds/FFmpeg-Builds/releases?per_page=20", github=True))
     newest = next((r for r in releases if r["tag_name"].startswith("autobuild-")), None)
     return {
         "ypb": json.loads(fetch(f"{GITHUB_API}/repos/xymaxim/ypb/releases/latest", github=True)),

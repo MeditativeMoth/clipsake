@@ -168,12 +168,12 @@ class CheckPinnedTest(unittest.TestCase):
     TODAY = check_pinned.date(2026, 11, 8)
     CURRENT = {
         "ypb": {"tag_name": "v2026.11.6", "html_url": "https://github.com/xymaxim/ypb/releases/tag/v2026.11.6"},
-        "btbn": {"html_url": "https://github.com/BtbN/FFmpeg-Builds/releases/tag/autobuild-2026-10-29-19-17", "assets": [
+        "btbn": {"html_url": "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-12-08-12-40", "assets": [
             "ffmpeg-n8.1.3-25-g611cec792a-win64-gpl-8.1.zip", "ffmpeg-n8.1.3-25-g611cec792a-linux64-gpl-8.1.tar.xz",
-            "ffmpeg-n9.0.2-37-gae19868753-win64-gpl-9.0.zip", "ffmpeg-n9.0.2-37-gae19868753-linux64-gpl-9.0.tar.xz",
-            "ffmpeg-n9.0.2-37-gae19868753-win64-gpl-shared-9.0.zip", "checksums.sha256",
+            "ffmpeg-n9.1-12-gae19868753-win64-gpl-9.1.zip", "ffmpeg-n9.1-12-gae19868753-linux64-gpl-9.1.tar.xz",
+            "ffmpeg-n9.1-12-gae19868753-win64-gpl-shared-9.1.zip", "checksums.sha256",
         ]},
-        "riedl": "<a>1787073674_9.0.1</a> <a>1789931890_9.0.2</a>",
+        "riedl": "<a>1789931890_9.0.2</a> <a>1795207104_9.1</a>",
     }
 
     def titles(self, sources, today=TODAY):
@@ -186,23 +186,23 @@ class CheckPinnedTest(unittest.TestCase):
         newer = self.CURRENT | {
             "ypb": {"tag_name": "v2026.12.1", "html_url": "https://github.com/xymaxim/ypb/releases/tag/v2026.12.1"},
             "btbn": self.CURRENT["btbn"] | {"assets": [
-                "ffmpeg-n9.1-3-gabc-win64-gpl-9.1.zip", "ffmpeg-n9.1-3-gabc-linux64-gpl-9.1.tar.xz",
+                "ffmpeg-n9.2-3-gabc-win64-gpl-9.2.zip", "ffmpeg-n9.2-3-gabc-linux64-gpl-9.2.tar.xz",
             ]},
-            "riedl": self.CURRENT["riedl"] + " <a>1791000000_9.1</a>",
+            "riedl": self.CURRENT["riedl"] + " <a>1799000000_9.2</a>",
         }
         self.assertEqual(self.titles(newer), [
-            "Update ypb to 2026.12.1", "Update ffmpeg (Windows and Linux) to 9.1", "Update ffmpeg (macOS) to 9.1",
+            "Update ypb to 2026.12.1", "Update ffmpeg (Windows and Linux) to 9.2", "Update ffmpeg (macOS) to 9.2",
         ])
 
     def test_btbn_release_needs_both_platforms_and_ignores_branch_commits(self):
-        self.assertEqual(check_pinned.btbn_release_version(self.CURRENT["btbn"]["assets"]), "9.0.2")
-        self.assertIsNone(check_pinned.btbn_release_version(["ffmpeg-n9.1-1-gabc-win64-gpl-9.1.zip"]))
+        self.assertEqual(check_pinned.btbn_release_version(self.CURRENT["btbn"]["assets"]), "9.1")
+        self.assertIsNone(check_pinned.btbn_release_version(["ffmpeg-n9.2-1-gabc-win64-gpl-9.2.zip"]))
 
     def test_warns_before_the_pinned_btbn_build_is_deleted(self):
-        self.assertEqual(self.titles(self.CURRENT, today=check_pinned.date(2028, 6, 15)), [])  # 106 days left
+        self.assertEqual(self.titles(self.CURRENT, today=check_pinned.date(2028, 8, 15)), [])  # 106 days left
         self.assertEqual(
-            self.titles(self.CURRENT, today=check_pinned.date(2028, 8, 15)),
-            ["Pinned BtbN ffmpeg build from 2026-09-30 expires soon"],
+            self.titles(self.CURRENT, today=check_pinned.date(2028, 10, 15)),
+            ["Pinned BtbN ffmpeg build from 2026-11-30 expires soon"],
         )
 
     def test_reports_each_version_once(self):

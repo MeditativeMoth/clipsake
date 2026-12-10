@@ -48,40 +48,40 @@ class Tool:
     builds: dict[tuple[str, str], Build]  # (sys.platform, machine) -> build
 
 
-BTBN = "https://github.com/BtbN/FFmpeg-Builds/releases/download/autobuild-2026-09-30-13-08"
+BTBN = "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/autobuild-2026-11-30-12-45"
 YPB = "https://github.com/xymaxim/ypb/releases/download/v2026.11.12"
-RIEDL = "https://ffmpeg.martin-riedl.de/download/macos/arm64/1789931890_9.0.2"
+RIEDL = "https://ffmpeg.martin-riedl.de/download/macos/arm64/1795207104_9.1"
 
-# Windows and Linux: BtbN's static GPL builds of the 9.0 release branch, from
+# Windows and Linux: BtbN's static GPL builds of the 9.1 release branch, from
 # a month's last build (kept for two years). Each archive has both ffmpeg and
 # ffprobe, so it's downloaded once for the two.
 BTBN_WIN64 = Build(
-    f"{BTBN}/ffmpeg-n9.0.2-17-g2a571b6068-win64-gpl-9.0.zip",
-    "a0e45723c72141975f51d8666302e614711745f3102b704ca3f82c897a58d278",
+    f"{BTBN}/ffmpeg-n9.1-7-gb19b76de55-win64-gpl-9.1.zip",
+    "9eed0a1d7afe36f2ecb44c03104a545c62ef87cc017f7d862ea18bffe0204a14",
 )
 BTBN_LINUX64 = Build(
-    f"{BTBN}/ffmpeg-n9.0.2-17-g2a571b6068-linux64-gpl-9.0.tar.xz",
-    "68ee646831adaae2495618346f3bba94ff207ff83bbd34d643e7004730d66269",
+    f"{BTBN}/ffmpeg-n9.1-7-gb19b76de55-linux64-gpl-9.1.tar.xz",
+    "1baa4ab43583a6c9882e7c7e61ed3bf16f8f09254c9a4265d616c30fe1fdf173",
 )
 
 TOOLS = {
     # macOS (Apple Silicon): Martin Riedl's signed static release builds, one
     # archive per program; the SHA-256s are in <archive URL>.sha256.
-    "ffmpeg": Tool("ffmpeg", "9.0.2", {
+    "ffmpeg": Tool("ffmpeg", "9.1", {
         ("win32", "amd64"): BTBN_WIN64,
         ("linux", "x86_64"): BTBN_LINUX64,
         ("darwin", "arm64"): Build(
             f"{RIEDL}/ffmpeg.zip",
-            "c8ed4c4e6978a03c485edbfe4e0a5dc2380f8a30bba5150531b31b094492d924",
+            "1f66e9a690a7f1c9e60b012379f8869c11818d1797f45b21dbb2f2564ba61ae1",
         ),
     }),
     # Not run by the app itself, but by ypb.
-    "ffprobe": Tool("ffprobe", "9.0.2", {
+    "ffprobe": Tool("ffprobe", "9.1", {
         ("win32", "amd64"): BTBN_WIN64,
         ("linux", "x86_64"): BTBN_LINUX64,
         ("darwin", "arm64"): Build(
             f"{RIEDL}/ffprobe.zip",
-            "fcbe839537485eaee7a7a8bc5cbc0f90d53617e80943e8a5b2e31cb851197ea6",
+            "6ef2df5f575042923a28537ab37adf936f28bf3e7b85de23a1447ed447ec1dbd",
         ),
     }),
     # ypb's own release builds; the SHA-256s are in the release's
