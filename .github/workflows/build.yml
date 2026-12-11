@@ -10,7 +10,8 @@
 #   installer, the Linux Flatpak and the macOS disk image and attach them to
 #   the run for 7 days.
 # - Pushing a tag like v0.1.0: build, then publish a GitHub Release with all three.
-#   The tag must match the version in pyproject.toml.
+#   The tag must match the version in pyproject.toml, and the release's notes
+#   come from release-notes/<tag>.md (the files' SHA-256s are added to them).
 #
 # Third-party actions are pinned to full commit SHAs (Dependabot updates them).
 
@@ -53,6 +54,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - name: Check the release notes exist
+        # Here rather than in the release job, so a missing file fails the run
+        # before the builds, not after them.
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          [[ -s "release-notes/$TAG.md" ]] || { echo "Write release-notes/$TAG.md, then tag again"; exit 1; }
 
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
@@ -268,14 +278,32 @@ jobs:
     permissions:
       contents: write # only this job can create releases
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: release-notes
+
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: ClipSake-*
           path: release
           merge-multiple: true
 
+      - name: Write the release notes
+        # release-notes/<tag>.md, then the SHA-256 of each file.
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          {
+            cat "release-notes/$TAG.md"
+            printf '\n## SHA-256 checksums\n\n```\n'
+            (cd release && sha256sum *.exe *.dmg *.flatpak)
+            printf '```\n'
+          } > notes.md
+          cat notes.md
+
       - name: Publish GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" release/*.exe release/*.flatpak release/*.dmg --repo "$GITHUB_REPOSITORY" --title "ClipSake $TAG" --generate-notes
+        run: gh release create "$TAG" release/*.exe release/*.flatpak release/*.dmg --repo "$GITHUB_REPOSITORY" --title "ClipSake $TAG" --notes-file notes.md
